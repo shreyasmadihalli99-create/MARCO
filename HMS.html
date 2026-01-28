@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HUKKERI MEGA STORE (HMS)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<style>
+body{font-family:Arial;background:#f2f2f2;margin:0}
+
+/* INTRO */
+#introScreen{
+  position:fixed;inset:0;
+  background:#0b1a2c;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  z-index:9999
+}
+.letter{
+  font-size:60px;
+  font-weight:bold;
+  color:white;
+  opacity:0;
+  transition:1s
+}
+
+
+/* STORE */
+header{background:#2ecc71;color:white;padding:15px;text-align:center}
+.search{padding:10px}
+.search input{width:100%;padding:10px;border-radius:8px;border:1px solid #ccc}
+
+.categories{display:flex;gap:8px;padding:10px;overflow-x:auto}
+.categories button{
+  background:#fff;border:1px solid #27ae60;
+  color:#27ae60;border-radius:20px;padding:6px 14px
+}
+.categories button.active{background:#27ae60;color:white}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:10px}
+.product{
+  background:white;border-radius:10px;padding:10px;
+  text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.1)
+}
+.product img{width:100%;height:100px;object-fit:contain}
+
+.qty{display:flex;justify-content:center;gap:10px}
+.qty button{padding:5px 10px;font-size:16px}
+
+.cart{background:white;margin:10px;padding:10px;border-radius:10px}
+button{background:#27ae60;color:white;border:none;padding:10px 14px;border-radius:6px}
+input.details{
+  width:95%;padding:8px;margin:5px;border-radius:6px;border:1px solid #ccc
+}
+.free{color:green;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="introScreen">
+  <div class="letter" id="H">H</div>
+  <div class="letter" id="M">M</div>
+  <div class="letter" id="S">S</div>
+</div>
+
+<!-- MAIN -->
+<div id="mainPage" style="display:none">
+
+<header>
+  <h2>HUKKERI MEGA STORE (HMS)</h2>
+  <p>Free delivery above ₹500</p>
+</header>
+
+<div class="search">
+  <input id="searchBox" placeholder="Search items..." onkeyup="filterItems()">
+</div>
+
+<div class="categories">
+  <button class="active" onclick="setCategory('all',this)">All</button>
+  <button onclick="setCategory('staples',this)">Staples</button>
+  <button onclick="setCategory('snacks',this)">Snacks</button>
+  <button onclick="setCategory('care',this)">Personal Care</button>
+  <button onclick="setCategory('home',this)">Home</button>
+</div>
+
+<div class="grid">
+
+<!-- ===== STAPLES (GROCERY) ===== -->
+<div class="product staples"><img src="images/rice.png"><h4>Rice 1kg</h4><p>₹55</p><div class="qty"><button onclick="changeQty('Rice 1kg',55,-1)">−</button><span id="Rice 1kg">0</span><button onclick="changeQty('Rice 1kg',55,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/atta.png"><h4>Wheat Atta 1kg</h4><p>₹50</p><div class="qty"><button onclick="changeQty('Wheat Atta 1kg',50,-1)">−</button><span id="Wheat Atta 1kg">0</span><button onclick="changeQty('Wheat Atta 1kg',50,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/sugar.png"><h4>Sugar 1kg</h4><p>₹45</p><div class="qty"><button onclick="changeQty('Sugar 1kg',45,-1)">−</button><span id="Sugar 1kg">0</span><button onclick="changeQty('Sugar 1kg',45,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/salt.png"><h4>Salt 1kg</h4><p>₹20</p><div class="qty"><button onclick="changeQty('Salt 1kg',20,-1)">−</button><span id="Salt 1kg">0</span><button onclick="changeQty('Salt 1kg',20,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/maida.png"><h4>Maida 1kg</h4><p>₹40</p><div class="qty"><button onclick="changeQty('Maida 1kg',40,-1)">−</button><span id="Maida 1kg">0</span><button onclick="changeQty('Maida 1kg',40,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/besan.png"><h4>Besan 1kg</h4><p>₹75</p><div class="qty"><button onclick="changeQty('Besan 1kg',75,-1)">−</button><span id="Besan 1kg">0</span><button onclick="changeQty('Besan 1kg',75,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/toor.png"><h4>Toor Dal 1kg</h4><p>₹140</p><div class="qty"><button onclick="changeQty('Toor Dal 1kg',140,-1)">−</button><span id="Toor Dal 1kg">0</span><button onclick="changeQty('Toor Dal 1kg',140,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/moong.png"><h4>Moong Dal 1kg</h4><p>₹130</p><div class="qty"><button onclick="changeQty('Moong Dal 1kg',130,-1)">−</button><span id="Moong Dal 1kg">0</span><button onclick="changeQty('Moong Dal 1kg',130,1)">+</button></div></div>
+
+<div class="product staples"><img src="images/chana.png"><h4>Chana Dal 1kg</h4><p>₹90</p><div class="qty"><button onclick="changeQty('Chana Dal 1kg',90,-1)">−</button><span id="Chana Dal 1kg">0</span><button onclick="changeQty('Chana Dal 1kg',90,1)">+</button></div></div>
+
+<!-- ===== SNACKS ===== -->
+<div class="product snacks"><img src="images/chips.png"><h4>Chips</h4><p>₹20</p><div class="qty"><button onclick="changeQty('Chips',20,-1)">−</button><span id="Chips">0</span><button onclick="changeQty('Chips',20,1)">+</button></div></div>
+
+<div class="product snacks"><img src="images/biscuits.png"><h4>Biscuits</h4><p>₹20</p><div class="qty"><button onclick="changeQty('Biscuits',20,-1)">−</button><span id="Biscuits">0</span><button onclick="changeQty('Biscuits',20,1)">+</button></div></div>
+
+<div class="product snacks"><img src="images/tea.png"><h4>Tea Powder</h4><p>₹120</p><div class="qty"><button onclick="changeQty('Tea Powder',120,-1)">−</button><span id="Tea Powder">0</span><button onclick="changeQty('Tea Powder',120,1)">+</button></div></div>
+
+<div class="product snacks"><img src="images/coffee.png"><h4>Coffee</h4><p>₹150</p><div class="qty"><button onclick="changeQty('Coffee',150,-1)">−</button><span id="Coffee">0</span><button onclick="changeQty('Coffee',150,1)">+</button></div></div>
+
+<!-- ===== PERSONAL CARE ===== -->
+<div class="product care"><img src="images/soap.png"><h4>Soap</h4><p>₹35</p><div class="qty"><button onclick="changeQty('Soap',35,-1)">−</button><span id="Soap">0</span><button onclick="changeQty('Soap',35,1)">+</button></div></div>
+
+<div class="product care"><img src="images/shampoo.png"><h4>Shampoo</h4><p>₹75</p><div class="qty"><button onclick="changeQty('Shampoo',75,-1)">−</button><span id="Shampoo">0</span><button onclick="changeQty('Shampoo',75,1)">+</button></div></div>
+
+<div class="product care"><img src="images/toothpaste.png"><h4>Toothpaste</h4><p>₹90</p><div class="qty"><button onclick="changeQty('Toothpaste',90,-1)">−</button><span id="Toothpaste">0</span><button onclick="changeQty('Toothpaste',90,1)">+</button></div></div>
+
+<!-- ===== HOME ===== -->
+<div class="product home"><img src="images/bulb.png"><h4>LED Bulb</h4><p>₹90</p><div class="qty"><button onclick="changeQty('LED Bulb',90,-1)">−</button><span id="LED Bulb">0</span><button onclick="changeQty('LED Bulb',90,1)">+</button></div></div>
+
+</div>
+
+<div class="cart">
+<h3>🛒 Cart</h3>
+<div id="cartItems">No items</div>
+<b>Total ₹<span id="grandTotal">0</span></b>
+<div id="freeMsg"></div>
+</div>
+
+<h3 style="padding:10px">Your Details</h3>
+<input class="details" id="nameInput" placeholder="Name">
+<input class="details" id="phoneInput" placeholder="Phone">
+<input class="details" id="addressInput" placeholder="Address">
+
+<div style="padding:10px">
+<button onclick="placeOrder()">Place Order (WhatsApp)</button>
+</div>
+
+</div>
+
+<script>
+const intro=document.getElementById("introScreen");
+const main=document.getElementById("mainPage");
+const H=document.getElementById("H");
+const M=document.getElementById("M");
+const S=document.getElementById("S");
+
+setTimeout(()=>H.style.opacity=1,500);
+setTimeout(()=>H.innerText="Hukkeri",1500);
+setTimeout(()=>M.style.opacity=1,2500);
+setTimeout(()=>M.innerText="Mega",3500);
+setTimeout(()=>S.style.opacity=1,4500);
+setTimeout(()=>S.innerText="Store",5500);
+
+setTimeout(()=>{
+  let btn=document.createElement("button");
+  btn.innerText="Next";
+  btn.onclick=()=>{
+    intro.style.display="none";
+    main.style.display="block";
+  };
+  intro.appendChild(btn);
+},6500);
+
+let cart={},currentCategory="all";
+const FREE=500,DELIVERY=30;
+
+function changeQty(name,price,change){
+  if(!cart[name]) cart[name]={qty:0,price};
+  cart[name].qty=Math.max(0,cart[name].qty+change);
+  document.getElementById(name).innerText=cart[name].qty;
+  updateCart();
+}
+
+function updateCart(){
+  let html="",total=0;
+  for(let i in cart){
+    if(cart[i].qty>0){
+      let cost=cart[i].qty*cart[i].price;
+      total+=cost;
+      html+=`${i} x ${cart[i].qty} = ₹${cost}<br>`;
+    }
+  }
+  if(total===0){
+    cartItems.innerHTML="No items";
+    grandTotal.innerText=0;
+    freeMsg.innerHTML="";
+    return;
+  }
+  let finalTotal=total;
+  if(total<FREE){
+    finalTotal+=DELIVERY;
+    freeMsg.innerHTML=`Delivery Charge ₹${DELIVERY}`;
+  }else{
+    freeMsg.innerHTML="<span class='free'>Free Delivery</span>";
+  }
+  cartItems.innerHTML=html;
+  grandTotal.innerText=finalTotal;
+}
+
+function setCategory(c,b){
+  currentCategory=c;
+  document.querySelectorAll(".categories button").forEach(x=>x.classList.remove("active"));
+  b.classList.add("active");
+  filterItems();
+}
+
+function filterItems(){
+  let s=searchBox.value.toLowerCase();
+  document.querySelectorAll(".product").forEach(p=>{
+    p.style.display=
+      (currentCategory==="all"||p.classList.contains(currentCategory)) &&
+      p.innerText.toLowerCase().includes(s) ? "block":"none";
+  });
+}
+
+function placeOrder(){
+  let items="";
+  for(let i in cart){
+    if(cart[i].qty){
+      items+=`${i} x ${cart[i].qty} = ₹${cart[i].qty*cart[i].price}%0A`;
+    }
+  }
+  let name=nameInput.value.trim();
+  let phone=phoneInput.value.trim();
+  let address=addressInput.value.trim();
+  let total=grandTotal.innerText;
+
+  if(!name||!phone||!address||!items){
+    alert("Fill all details and add items");
+    return;
+  }
+
+  let msg=
+`🛒 *New Order - HMS*%0A%0A
+👤 Name: ${name}%0A
+📞 Phone: ${phone}%0A
+🏠 Address: ${address}%0A%0A
+📦 Items:%0A${items}%0A
+💰 Total: ₹${total}`;
+
+  window.open(`https://wa.me/917899196669?text=${msg}`,"_blank");
+}
+</script>
+
+</body>
+</html>
